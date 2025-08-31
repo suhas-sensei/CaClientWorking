@@ -1,0 +1,91 @@
+API="http://localhost:4000"
+
+curl -sS -X POST "$API/user" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Suhas Ghosal",
+    "email": "suhas.ghosal2002@gmail.com",
+    "location": "Any",
+    "sessionToken": "eyJhbGciOiJLTVMiLCJ0eXAiOiJKV1QifQ.eyJpYXQiOjE3NTY2NTcxMjQsImV4cCI6MTc1NjY2MDcyNH0.AQICAHidzPmCkg52ERUUfDIMwcDZBDzd+C71CJf6w0t6dq2uqwFEYwyoTUytrAaSCqzCdF6WAAAAtDCBsQYJKoZIhvcNAQcGoIGjMIGgAgEAMIGaBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDCnJxxXMb8b/H5lQLAIBEIBt27sF5r0y8Kfa2JAoD9Mwz5yG54eNPh0/AQWHVi3cU8ncy1G0YZIIUh9Otele7lujVQBs1r20A8QHgHVCVdfqY4UKbfQsBoq3PiElIVjaeTyOoWrLU/jZTB2D6RqKg69VJWHIx7XyLPTqpcyqNg==",
+    "accessToken": "AQICAHidzPmCkg52ERUUfDIMwcDZBDzd+C71CJf6w0t6dq2uqwFTwPYvvMl0gTJ/S1FHWfM3AAAEUjCCBE4GCSqGSIb3DQEHBqCCBD8wggQ7AgEAMIIENAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAxCoGBMPO3e6YA2wIYCARCAggQFSdKJtJl7ay2yr2kDjkZftXrwPRSFS3h9PgVnenHWsxz96tsdhgRng5gxYAorktMYYSE4Z/hRPlV+5HCQU3VTQCr9SKaTP50WsIwELpM0IpPfI/paNJdKCbc0cuI0fkqMkXEWrGT/SaqScP8RbrWN4H5X3O+ejM7ECCEhThUjLKaR3AoKkLc0z4hkqSbabgjK5Uu3BMfzTwzifuUMRPnih1lIvoCw6o6einSQNBc9EgjqYaNQldbu7igoBMlFBuXOPe/+ozPirISpkjXpJ1QRo7SC4hdz7Jyc5YPKm6LgiwAcNUzzHJ/D/iS0Kei5Go5Y9UYtMeCX4BO3FD590+aevhiMvFNa8FrO9uevad6zGm1BWYHMtRDkErS82QGNHlmSJqiiGyyrAyGF5xpn26cWqgZJyINizW5eHW0ypQkCLnI5UI+4Df1xAJS12pi7O3n8uWltHYD4wPBU6T30b3+LkSI0Whxaf56HJKuNTDOBJbfm1n8Tvsrqdwpb0Wly7Mk4BEX0SaZj/YseLhXQYRwBI4xtLdA47sQuyrweZlxENxvX4fDT3X1sGq0fIKI27wWLHKrX3oWbWn13urZaEpVeIGnp4Zu4AjmVLiwu9Kxg0KlJELkUEN/Cf7Yj1Gd+ESw7YFZJ16LzQaLgAQG/b9cUq6qb2sR1sydE8u67chnDXM3ayTEHmiG1OsOCOuRuICqOR07daXyOcsF/H8Zyw0QmgR8acx7XBmIzipiwOGtTdPjT9GTFXpEvwG2fo58LSVXDKMpGBijue5jery0IaMPLfKV/phFOR+YFu3bVjC3RwsAfMcenNCA1QvKSN93vzX451QKQukXPVFNwEPXfC4D8pIA+fTpzH1MZIWs4sQzUQpL5bYH+ouqnhk/hYOA3FActR8T7Atjag3RlikooXYBEt+oONeEoztJ4ulSKWu5xNNBJUxF4KxMG5CNgUrAkmyNuYhadm6wecpYu5QguhnDL7pTfzt5QqohAm7rJrcnwzKRdrudoJuHT7MiZVaZKjDW2dDU8vfVa629LgzZ+xZOZbm+GWPLm7WgZNXI2De5SPBzqPJBWq3CqSqNkGBc5j0DaMcnMAIlNrToq9wdiB1D797D8jvzYs5YKHi/ouK9c2TPsIahduHBa20q2fYs1GIRCdTj1Tv//LaiBp30VFlYoThiPc4389wYgqkEpBKk1rhLBXy4HbF99RWPmhCKMwEX/pldLYotygfi+C98+jl6P7gOXSkq6ZJ4AvWl+8m8jDWEdLpUeb4CgovejyvucQsx0IJuoEGhpVVD69NGh+VeiDI5MYP1tV36yWrx1GOOFX2XSWgHvi3s4BvB1fu9a0ASWdAudJWtmck8+5MQ62kThMcisHr+B"
+  }' | jq .
+
+
+
+
+  API="http://localhost:4000"
+curl -sS -X POST "$API/start" | jq .
+curl -sS "$API/status" | jq .\
+
+
+
+API="http://localhost:4000"
+
+curl -sS -X POST "$API/user" \
+  -H "Content-Type: application/json" \
+  -d '{
+  
+    "name": "Suhas Ghosal",
+    "email": "suhas.ghosal2002@gmail.com",
+    "location": "Any",
+    "sessionToken": "eyJhbGciOiJLTVMiLCJ0eXAiOiJKV1QifQ.eyJpYXQiOjE3NTY2Njk1ODQsImV4cCI6MTc1NjY3MzE4NH0.AQICAHidzPmCkg52ERUUfDIMwcDZBDzd+C71CJf6w0t6dq2uqwE4HkI+Mnx8vqiriPzT/MiMAAAAtDCBsQYJKoZIhvcNAQcGoIGjMIGgAgEAMIGaBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDGo/3QRxtaFq33m1awIBEIBtPh/F2/TaQaNARkaVXzDJ/5b9A9kd266TK5nhGyont1UIgtNSKmcAZbIcAq/G0kaVTDZjkgBblquUqlGefQ0xGXEbHMO4qvkSWyJnUpf7IK2niKspnsRgeEXXAaVIof2no7iI1gXDlL5VOJwrzQ==",
+    "accessToken":  "AQICAHidzPmCkg52ERUUfDIMwcDZBDzd+C71CJf6w0t6dq2uqwGHtdI7YST0wbDsNeQVlkL6AAAEUjCCBE4GCSqGSIb3DQEHBqCCBD8wggQ7AgEAMIIENAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAyqYOmsMUAB45koy6wCARCAggQFF9EzhQNyTlmhd313k9V8d604XT1dQsvPRGtwCgqE+nzHa5rkoIKr5hswLCUOFuHxgQHYJteeVo1TD1km8G5aMEs5eRUeMku2kG1/hFCMiynSxnaDYrGf7h+enlZWtk0ZZ61yG78JjEY8iWuWutDbHJA8murOq4QTwNaFP8qtyjUgkqH1+vCGLPfkM0mMFpkrkTKtvqa4gHZYhuLwWKh+EeR2tsguMAboy+sqlCgXNTqg28t5MV1kKTBmw8RtXFiwl7IqF6/W+Cfs/TPd+jlLQL4pRvZmfMaSYUjgplRpf0Tnn+yk8nEM04g0cpyhJqKfUGj4BPnSFiTHNOU7aE+KyW1wA0SY6L44azpMWpfcA/cfIapnmzF6FzQgfOjy42E9ipp/CVk4U2ylKFc9FicYTKQSbK3AXfO8saRl5xcGirP4EyJ4wEh2OO1IjHyAh7NZMMD/X/s8MNFrX0Tv04JLth9Q8L1x4KwVq2sXhmk9H9hCBd9iX23+cdztjICYdA9MYMDcSZaZ/xSDyD22042ZVphRk4Azrj/LEOPkTaACpYtBoSXOP/mDX8odBvDC6cWyCe8kzFwdXy4s6m0KqzjVlYEBScGLra4AdKiSEdHQ5vufzvdbXuV0C7vtpisuzFIEAqO9L2M3cR4g8JxkP7TdQxbdZkGtI7cXcH/emNQILhDQeZQiQmUwPfRiffUYPscrjtYzKDzG8GP7NB11fiFJBwSqKMMXvBX8evKTAXUH2Ba0ZyhHFYbeiIT65ucLyYO/jewICNQ83ap5+cVw9Htzm0uXAmPW0oLTWN33qW0yw2IyrplMGR6ajkyuvyMlULXk2rMVCFDIvYC4fh2olkQxW8NmXZTUKzLF5vy06GyCsFww0DXabfvP51Q7om12moUIRa/O0THMVr9sYa+okbrQjJPHNGICiMwJkVNke8MZOi/RaOfwuLoWPI8nBK+5g0NckBphtpRtxjTmjKdc55jarwFuc8gAchnoCSfc8tnLihEv4+1l6Ui9ghN88dxL+jtlPzXWSHlGeeClp1q38NrLqej2Bi7tavGcipbIzU5jy6CVyGArbYT6bex262S9CYSQhJnRbsmtHl03RvPAIkR9dnpkH0zd5noweIASVWTyo5W9abSLh5uXYQpmKaFTJz4y9Qt96/6iSSYXeLg9GjD2Nw1rgk89HMLva6woZQLsOnq5zu51KYXzV7fuA2zCnMyeC/TlAEte5SoZzKnpujf6MqvxvAcFu8kwY5Ayu/vcyO5Tz0TvkT9RKlv1ODhY8a4waZRt6FNdAo32l+ufSvm/02tg9GXcQ9E5vPNpzpeJXgsU5S+mERK4CI5VUOCAp+N7DIIW5opq16A05VYDWcMuUJMVnrEq",
+    "bbCandidateId":"c2d90600-8586-11f0-b73c-07cb93fb228f",
+    "customHeaders": {
+      "authorization": "Bearer Status|logged-in|Access|AQICAHidzPmCkg52ERUUfDIMwcDZBDzd+C71CJf6w0t6dq2uqwGHtdI7YST0wbDsNeQVlkL6AAAEUjCCBE4GCSqGSIb3DQEHBqCCBD8wggQ7AgEAMIIENAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAyqYOmsMUAB45koy6wCARCAggQFF9EzhQNyTlmhd313k9V8d604XT1dQsvPRGtwCgqE+nzHa5rkoIKr5hswLCUOFuHxgQHYJteeVo1TD1km8G5aMEs5eRUeMku2kG1/hFCMiynSxnaDYrGf7h+enlZWtk0ZZ61yG78JjEY8iWuWutDbHJA8murOq4QTwNaFP8qtyjUgkqH1+vCGLPfkM0mMFpkrkTKtvqa4gHZYhuLwWKh+EeR2tsguMAboy+sqlCgXNTqg28t5MV1kKTBmw8RtXFiwl7IqF6/W+Cfs/TPd+jlLQL4pRvZmfMaSYUjgplRpf0Tnn+yk8nEM04g0cpyhJqKfUGj4BPnSFiTHNOU7aE+KyW1wA0SY6L44azpMWpfcA/cfIapnmzF6FzQgfOjy42E9ipp/CVk4U2ylKFc9FicYTKQSbK3AXfO8saRl5xcGirP4EyJ4wEh2OO1IjHyAh7NZMMD/X/s8MNFrX0Tv04JLth9Q8L1x4KwVq2sXhmk9H9hCBd9iX23+cdztjICYdA9MYMDcSZaZ/xSDyD22042ZVphRk4Azrj/LEOPkTaACpYtBoSXOP/mDX8odBvDC6cWyCe8kzFwdXy4s6m0KqzjVlYEBScGLra4AdKiSEdHQ5vufzvdbXuV0C7vtpisuzFIEAqO9L2M3cR4g8JxkP7TdQxbdZkGtI7cXcH/emNQILhDQeZQiQmUwPfRiffUYPscrjtYzKDzG8GP7NB11fiFJBwSqKMMXvBX8evKTAXUH2Ba0ZyhHFYbeiIT65ucLyYO/jewICNQ83ap5+cVw9Htzm0uXAmPW0oLTWN33qW0yw2IyrplMGR6ajkyuvyMlULXk2rMVCFDIvYC4fh2olkQxW8NmXZTUKzLF5vy06GyCsFww0DXabfvP51Q7om12moUIRa/O0THMVr9sYa+okbrQjJPHNGICiMwJkVNke8MZOi/RaOfwuLoWPI8nBK+5g0NckBphtpRtxjTmjKdc55jarwFuc8gAchnoCSfc8tnLihEv4+1l6Ui9ghN88dxL+jtlPzXWSHlGeeClp1q38NrLqej2Bi7tavGcipbIzU5jy6CVyGArbYT6bex262S9CYSQhJnRbsmtHl03RvPAIkR9dnpkH0zd5noweIASVWTyo5W9abSLh5uXYQpmKaFTJz4y9Qt96/6iSSYXeLg9GjD2Nw1rgk89HMLva6woZQLsOnq5zu51KYXzV7fuA2zCnMyeC/TlAEte5SoZzKnpujf6MqvxvAcFu8kwY5Ayu/vcyO5Tz0TvkT9RKlv1ODhY8a4waZRt6FNdAo32l+ufSvm/02tg9GXcQ9E5vPNpzpeJXgsU5S+mERK4CI5VUOCAp+N7DIIW5opq16A05VYDWcMuUJMVnrEq",
+      "cookie": "HVH_AUTH_SESSID=US_Session_9b867142-7b15-44cf-a85e-5986988e95c1; 
+      JSESSIONID=4378B10F215805A7CCC02ADE03EB5594; 
+      hvh-country-code=CA; 
+      hvh-default-locale=en-CA; 
+      hvh-locale=en-CA; 
+      hvh-stage=prod; 
+      aws-waf-token=44118bba-e2fb-4bb2-a8f0-eb70c0c21796:EQoAtPqCAXenAAAA:kCam44jy7d+vC48ZZtdRKAAoIS/luiIxmdzOcBdJ8ExTSbX8eEkqf23+AkZq8Ba7z2kbrXZ+ATwV5y6NDU+C63x1ooLTQGpr4pxNMnHNKDKuTQPd3euc7WU0Cy5pwfSE1cdfifLx86a5IMRynF8oFnoygYuNqpJHZgdG1wSlUIY4bNEE8jETWovIllru7Pbo0SXQ2qhbh/KaMn9QZ2rQVZwuw5rIfLseZlfqDrsmjDq0LOCwJw5+v4GYp0zZJRYF++iHXP8nV4w=; 
+      adobe-session-id=ddbfcf7a-a4f5-4c73-8ac9-7131be564973; 
+      cwr_u=489e2b9c-a9dd-4894-99fa-32e45112b09a; 
+      s_cc=true;
+      s_sq=%5B%5BB%5D%5D; 
+      s_ppv=https%253A%252F%252Fauth.hiring.amazon.com%252F%2523%252Flogin%2C100%2C100%2C961%2C1%2C1"
+      "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36",
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json;charset=UTF-8",
+      "origin": "https://hiring.amazon.ca",
+      "x-bb-candidate-id": "c2d90600-8586-11f0-b73c-07cb93fb228f",
+      "country": "Canada",
+      "accept-language": "en-CA,en-US;q=0.9"
+    }
+  }' | jq .
+
+
+
+API="http://localhost:4000"
+
+# 1) write the payload (no comments, no broken quotes)
+cat > payload.json <<'JSON'
+{
+  "id": "68b4857fd66e1e2d04ee266b",
+  "name": "Suhas Ghosal",
+  "email": "suhas.ghosal2002@gmail.com",
+  "location": "Any",
+
+  "sessionToken": "eyJhbGciOiJLTVMiLCJ0eXAiOiJKV1QifQ.eyJpYXQiOjE3NTY2NTcxMjQsImV4cCI6MTc1NjY2MDcyNH0.AQICAHidzPmCkg52ERUUfDIMwcDZBDzd+C71CJf6w0t6dq2uqwFEYwyoTUytrAaSCqzCdF6WAAAAtDCBsQYJKoZIhvcNAQcGoIGjMIGgAgEAMIGaBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDCnJxxXMb8b/H5lQLAIBEIBt27sF5r0y8Kfa2JAoD9Mwz5yG54eNPh0/AQWHVi3cU8ncy1G0YZIIUh9Otele7lujVQBs1r20A8QHgHVCVdfqY4UKbfQsBoq3PiElIVjaeTyOoWrLU/jZTB2D6RqKg69VJWHIx7XyLPTqpcyqNg==",
+  "accessToken":  "AQICAHidzPmCkg52ERUUfDIMwcDZBDzd+C71CJf6w0t6dq2uqwEJGPtcwGeZh5X2NjPIDaN/AAAEUjCCBE4GCSqGSIb3DQEHBqCCBD8wggQ7AgEAMIIENAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAyRZfB+3mPi6oz5ToACARCAggQFvjkCEE51g+eIsEbgpzq2SpaLGow564ZgRDvRrbglHkLLnTg9pIPYea5sxbhVytLdzqWERgB3Uy1vt+5NfXAKUQwgRek9GTKIzc6KfxlACDT0taFS0QwC4UEXMQzcrITGTuYvoh4GFi2RAgSN/xNh11bKZffsTBSX4n4xWYD1x8kBaF6AWyVdInTOKh5gFN9gjYuIsZDfsPdvnIGXxc9bY1fHSv87YdhngHuNHb8Mwkzn2IyOlq7DdnMrSg1OZl9noTG/hfkNHQrngf0QLNJYFITyGhu3YmVKhjqThrbF9+2A5r1pk/5KM5c+EwqyxqVPsTbej3wp3ars9okzGwdNhfuCI+6EFRz3t7n09lyzqwnhHA3oK0vEwCKti3lDX4XX4Om7JzflqXzC4A5DiQ3DysdxRDFT/SptBqP6wAiMj2ApoxLs1gOU+pzz2i2ToOdBD3yMhxhRPmMoH9OiHwVZzOYQLfCvgRPKV1+3mEXPm7MH7M5XWcoqrkG9w3BPBQd4uaZm90nn6eWFJyIR6SPkd713jbgShvQ6vajwaO3khopxZqTud4OsPO0zzjwhi5eB1qYxo9vykbfh8wZhiSr/Vvl5+Vc9IJwxXm4aXglQXE/hIkmH0Po81wrX05FbpWFp9OdkJuPi3AyDiE+JJP17NKgmXzdziz75Kh1yZP/Yy856634/VqeSatzGWOJuULCKm90kXMuTzOyjkbr9T9OAhJlSnASYaFhWpDtjIXZ15pF25ND1lolD/7icWHIr2bMCgYhQ96MFi8gKmwKFNXlkh7JL1FJkhm16OUcpRfttzLuvCtuxJG57vx/NsQlHXOmINHaPolBVLAySpGw7mYd/Xnae1AmwUH65YYpUTaAQRhpyujP+SSc9WsDoJfLLh0E0vbCyRyNwO+YiYYDy3xFcRDZ2YTkC/krcBPlOjpgoFfVddHyKl0Z9j3MSlupvghRZs1uzS/qIKOjFVjV7fnPRDrlD5qK17bB2Sar4rempMyJ/lSnE0x82Sv/ZZHIRChTQ7uAH+nwReK1QrY0USdyvhglzBCB8ugzDrU2k9K9gT1lFFt2kQqsKMGHlQXiPZkyDbNDOEKG07tRvmrZUPROFri8C3FbLqMOJt5LtYlwM/1sy1E9MZjyDA5cWl+YyAa4SI1BCha8nsSfpfEpPFYONG+KjrU7177yF2I7MsAU9ABNGjPtzoYEY4L9c7DeuO5fnR6Scq+/xulM9US3QxW8h9pSUQUBR+vQ7sjXxdYoWMbt5YkbtkYdCBVeaUk1riOu5s2/iwb6KBN6llmOm0FiB5dpOGEhu7Qst65vtdy6DVGv7caZRkcp4bSExot0Njfb01M5uQUJbWG0noDRgXqh1NeNOsxF7",
+  "bbCandidateId": "c2d90600-8586-11f0-b73c-07cb93fb228f",
+
+  "customHeaders": {
+    "authorization": "Bearer Status|logged-in|Access|AQICAHidzPmCkg52ERUUfDIMwcDZBDzd+C71CJf6w0t6dq2uqwEJGPtcwGeZh5X2NjPIDaN/AAAEUjCCBE4GCSqGSIb3DQEHBqCCBD8wggQ7AgEAMIIENAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAyRZfB+3mPi6oz5ToACARCAggQFvjkCEE51g+eIsEbgpzq2SpaLGow564ZgRDvRrbglHkLLnTg9pIPYea5sxbhVytLdzqWERgB3Uy1vt+5NfXAKUQwgRek9GTKIzc6KfxlACDT0taFS0QwC4UEXMQzcrITGTuYvoh4GFi2RAgSN/xNh11bKZffsTBSX4n4xWYD1x8kBaF6AWyVdInTOKh5gFN9gjYuIsZDfsPdvnIGXxc9bY1fHSv87YdhngHuNHb8Mwkzn2IyOlq7DdnMrSg1OZl9noTG/hfkNHQrngf0QLNJYFITyGhu3YmVKhjqThrbF9+2A5r1pk/5KM5c+EwqyxqVPsTbej3wp3ars9okzGwdNhfuCI+6EFRz3t7n09lyzqwnhHA3oK0vEwCKti3lDX4XX4Om7JzflqXzC4A5DiQ3DysdxRDFT/SptBqP6wAiMj2ApoxLs1gOU+pzz2i2ToOdBD3yMhxhRPmMoH9OiHwVZzOYQLfCvgRPKV1+3mEXPm7MH7M5XWcoqrkG9w3BPBQd4uaZm90nn6eWFJyIR6SPkd713jbgShvQ6vajwaO3khopxZqTud4OsPO0zzjwhi5eB1qYxo9vykbfh8wZhiSr/Vvl5+Vc9IJwxXm4aXglQXE/hIkmH0Po81wrX05FbpWFp9OdkJuPi3AyDiE+JJP17NKgmXzdziz75Kh1yZP/Yy856634/VqeSatzGWOJuULCKm90kXMuTzOyjkbr9T9OAhJlSnASYaFhWpDtjIXZ15pF25ND1lolD/7icWHIr2bMCgYhQ96MFi8gKmwKFNXlkh7JL1FJkhm16OUcpRfttzLuvCtuxJG57vx/NsQlHXOmINHaPolBVLAySpGw7mYd/Xnae1AmwUH65YYpUTaAQRhpyujP+SSc9WsDoJfLLh0E0vbCyRyNwO+YiYYDy3xFcRDZ2YTkC/krcBPlOjpgoFfVddHyKl0Z9j3MSlupvghRZs1uzS/qIKOjFVjV7fnPRDrlD5qK17bB2Sar4rempMyJ/lSnE0x82Sv/ZZHIRChTQ7uAH+nwReK1QrY0USdyvhglzBCB8ugzDrU2k9K9gT1lFFt2kQqsKMGHlQXiPZkyDbNDOEKG07tRvmrZUPROFri8C3FbLqMOJt5LtYlwM/1sy1E9MZjyDA5cWl+YyAa4SI1BCha8nsSfpfEpPFYONG+KjrU7177yF2I7MsAU9ABNGjPtzoYEY4L9c7DeuO5fnR6Scq+/xulM9US3QxW8h9pSUQUBR+vQ7sjXxdYoWMbt5YkbtkYdCBVeaUk1riOu5s2/iwb6KBN6llmOm0FiB5dpOGEhu7Qst65vtdy6DVGv7caZRkcp4bSExot0Njfb01M5uQUJbWG0noDRgXqh1NeNOsxF7",
+    "cookie": "HVH_AUTH_SESSID=US_Session_1cfe97c7-9250-463f-a669-0127e4c1bab0; JSESSIONID=B90B54FB599A4838266D1D456185F612; hvh-country-code=CA; hvh-default-locale=en-CA; hvh-locale=en-CA; hvh-stage=prod; aws-waf-token=b0cdc2bb-e8c9-4129-9490-295a562e2229:HgoAlNR28+8GAAAA:5WxRS4ntzcCs+ODzGlyqLOW0R9EJzbO63JiMSc2DVnej5IwdWK+qcjI5iqYvnwoA8WPp762YCAnf8mcwwBtgw0papvNQsTRYlUa/GMqJJJEYzZeI6nRWRdUiJC2ZMw0i76ZfAB3dSpq0V0CEyufQFaxsrGMITA768rgRpZpFsEVoOuqmX3pmcblT8whTJi0AYpdVfAE33wlzqLvaCOG8GVDOG568GGv6Wa4VaWfgJSDebQBO2RwOoS+nINbmvmGhsu4p/5ptog==; adobe-session-id=ddbfcf7a-a4f5-4c73-8ac9-7131be564973; cwr_u=489e2b9c-a9dd-4894-99fa-32e45112b09a; s_cc=true; s_sq=%5B%5BB%5D%5D; s_ppv=https%253A%252F%252Fauth.hiring.amazon.com%252F%2523%252Flogin%2C100%2C100%2C961%2C1%2C1",
+    "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36",
+    "accept": "application/json, text/plain, */*",
+    "content-type": "application/json;charset=UTF-8",
+    "origin": "https://hiring.amazon.com",
+    "x-bb-candidate-id": "c2d90600-8586-11f0-b73c-07cb93fb228f",
+    "country": "Canada",
+    "accept-language": "en-CA,en-US;q=0.9"
+  }
+}
+JSON
+
+# 2) send it
+curl -sS -X POST "$API/user" \
+  -H "Content-Type: application/json" \
+  --data-binary @payload.json | jq .

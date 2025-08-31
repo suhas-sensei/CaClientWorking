@@ -1,5 +1,5 @@
 import axios from "axios";
-import { COMMON_HEADERS } from "../../consts";
+import { url } from "../../consts";
 
 interface ScheduleCard {
   scheduleId: string;
@@ -25,11 +25,10 @@ interface SearchScheduleResponse {
   };
 }
 
-export async function getSchedulesForJob(jobId: string): Promise<ScheduleCard[] | null> {
-  const start = Date.now();
-
-  const url = "https://e5mquma77feepi2bdn4d6h3mpu.appsync-api.us-east-1.amazonaws.com/graphql";
-
+export async function getSchedulesForJob(
+  jobId: string,
+  headers: Record<string, string>
+): Promise<ScheduleCard[] | null> {
   const graphqlQuery = `
     query searchScheduleCards($searchScheduleRequest: SearchScheduleRequest!) {
       searchScheduleCards(searchScheduleRequest: $searchScheduleRequest) {
@@ -56,8 +55,8 @@ export async function getSchedulesForJob(jobId: string): Promise<ScheduleCard[] 
 
   const variables = {
     searchScheduleRequest: {
-      locale: "en-US",
-      country: "United States",
+      locale: "en-CA",
+      country: "Canada",
       keyWords: "",
       equalFilters: [],
       containFilters: [{ key: "isPrivateSchedule", val: ["false"] }],
@@ -66,7 +65,7 @@ export async function getSchedulesForJob(jobId: string): Promise<ScheduleCard[] 
       dateFilters: [{ key: "firstDayOnSite", range: { startDate: today } }],
       sorters: [{ fieldName: "totalPayRateMax", ascending: "false" }],
       pageSize: 1000,
-      jobId: jobId,
+      jobId,
       consolidateSchedule: true,
     },
   };
@@ -75,18 +74,11 @@ export async function getSchedulesForJob(jobId: string): Promise<ScheduleCard[] 
     const response = await axios.post<SearchScheduleResponse>(
       url,
       { query: graphqlQuery, variables },
-      { headers: COMMON_HEADERS }
+      { headers }
     );
-
-    const end = Date.now();
-    console.log("get the shift in", (end - start) / 1000, "seconds");
-
-    if (response.status === 200) {
-      return response.data?.data?.searchScheduleCards?.scheduleCards || [];
-    } else {
-      console.error("Request failed:", response.status);
-      return null;
-    }
+    return response.status === 200
+      ? response.data?.data?.searchScheduleCards?.scheduleCards ?? []
+      : null;
   } catch (err: any) {
     console.error("Error fetching schedules:", err.message);
     return null;

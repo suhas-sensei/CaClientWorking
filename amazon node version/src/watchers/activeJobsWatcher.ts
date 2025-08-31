@@ -1,31 +1,31 @@
-/* Ultra-fast active job watcher (no cache)
+/*
+ * CA-only active job watcher.
  * Usage:
- *   npx ts-node src/watchers/activeJobsWatcher.ts --country=CA --intervalMs=250 --out=out
- * Notes:
- *   - Reads users from Prisma (uses their sessionToken to build headers).
- *   - Filters to postings with scheduleCount > 0.
- *   - Writes both JSON and TXT every time NEW active jobIds are seen.
+ *   npx ts-node src/watchers/activeJobsWatcher.ts --intervalMs=250 --out=out
+ * - Reads users from Prisma (uses their sessionToken to build headers).
+ * - Filters to postings with scheduleCount > 0.
+ * - Writes JSON/TXT for newly seen jobIds AND auto-applies for those new jobs.
  */
 
 import { PrismaClient } from "@prisma/client";
 import { getJobsFromCA } from "../utils/getJobs/getCanadaJobs";
-import { getJobsFromUS } from "../utils/getJobs/getUsJob";
-import { generateHeaderWithAuthToken, url } from "../consts";
+import { generateHeaderWithAuthToken, url, createApplicationURL } from "../consts";
 import { saveArtifacts } from "../utils/fileSink";
+import { getSchedulesForJob } from "../utils/getShift";
+import { createApplication } from "../utils/createApplication";
 
 const prisma = new PrismaClient();
 
-type Args = { country: "CA" | "US"; intervalMs: number; out: string; location?: string };
+type Args = { intervalMs: number; out: string; location?: string };
 function parseArgs(): Args {
   const argv = Object.fromEntries(process.argv.slice(2).map(s => {
     const [k, v] = s.replace(/^--/, "").split("=");
     return [k, v ?? "1"];
   }));
   return {
-    country: (argv.country?.toUpperCase() === "US" ? "US" : "CA"),
     intervalMs: Math.max(50, Number(argv.intervalMs ?? 250)),
     out: argv.out ?? "out",
-    location: argv.location // optional: restrict to single location (exact match)
+    location: argv.location
   };
 }
 
@@ -37,7 +37,7 @@ interface DbUser {
   sessionToken?: string | null;
   accessToken?: string | null;
   bbCandidateId?: string | null;
-  headers?: Record<string,string>;
+  headers?: Record<string, string>;
 }
 
 const seenByLoc = new Map<string, Set<string>>();
@@ -56,12 +56,8 @@ function pickNewActives(locKey: string, cards: any[], restrictLoc?: string) {
 
   const nowActive: any[] = [];
   for (const c of cards) {
-    // Only consider postings that are actually "active" for candidates (>=1 schedule)
     if ((c?.scheduleCount ?? 0) <= 0) continue;
-
-    // If user/location filter is set, match exact locationName
     if (restrictLoc && c?.locationName !== restrictLoc) continue;
-
     if (!bucket.has(c.jobId)) {
       bucket.add(c.jobId);
       nowActive.push(c);
@@ -73,23 +69,52 @@ function pickNewActives(locKey: string, cards: any[], restrictLoc?: string) {
 async function pollOnce(args: Args, users: DbUser[]) {
   const started = performance.now();
 
-  // Fire all user requests concurrently
-  const results = await Promise.all(users.map(async (u) => {
-    if (!u.headers) return [];
+  const perUser = await Promise.all(users.map(async (u) => {
+    if (!u.headers) return { user: u, newCards: [] as any[] };
     try {
-      const res = args.country === "US"
-        ? await getJobsFromUS({ url, headers: u.headers })
-        : await getJobsFromCA({ url, headers: u.headers });
-
+      const res = await getJobsFromCA({ url, headers: u.headers });
       const cards = res?.data?.searchJobCardsByLocation?.jobCards ?? [];
       const locKey = u.location || "Any";
-      return pickNewActives(locKey, cards, /*restrictLoc*/ u.location === "Any" ? args.location : u.location);
+      const newCards = pickNewActives(locKey, cards, u.location === "Any" ? args.location : u.location);
+
+      // 🔽 Auto-apply for new jobs for this user
+      await Promise.all(
+        newCards.map(async (job) => {
+          try {
+            const schedules = await getSchedulesForJob(job.jobId, u.headers!);
+            if (!schedules?.length) return;
+            await Promise.all(
+              schedules.map((s: any) =>
+                createApplication(
+                  job.jobId,
+                  s.scheduleId,
+                  u.bbCandidateId!,
+                  u.accessToken!,
+                  createApplicationURL,
+                  {
+                    jobTitle: job.jobTitle,
+                    locationName: job.locationName,
+                    jobType: job.jobType,
+                    employmentType: job.employmentType,
+                  },
+                  u.sessionToken || undefined
+                )
+              )
+            );
+          } catch (e) {
+            // swallow errors per job
+          }
+        })
+      );
+
+      return { user: u, newCards };
     } catch {
-      return [];
+      return { user: u, newCards: [] as any[] };
     }
   }));
 
-  const newlyActive = results.flat();
+  const newlyActive = perUser.flatMap(r => r.newCards);
+
   if (newlyActive.length > 0) {
     const { jsonPath, txtPath } = saveArtifacts(args.out, "active-jobs", newlyActive);
     const ms = Math.round(performance.now() - started);
@@ -100,15 +125,8 @@ async function pollOnce(args: Args, users: DbUser[]) {
 async function main() {
   const args = parseArgs();
   const users = await loadUsers();
-
-  console.log(
-    `Fast watcher: users=${users.length}, country=${args.country}, interval=${args.intervalMs}ms, out="${args.out}"` +
-    (args.location ? `, restrictLocation="${args.location}"` : "")
-  );
-
-  // Prime once immediately
+  console.log(`Watcher (CA): users=${users.length}, interval=${args.intervalMs}ms, out="${args.out}"`);
   await pollOnce(args, users);
-
   setInterval(() => {
     pollOnce(args, users).catch(e => console.error("poll error:", e?.message || e));
   }, args.intervalMs);
