@@ -1,0 +1,1687 @@
+Project Path: frontend
+
+Source Tree:
+
+```
+frontend
+├── vite.config.ts
+├── tsconfig.node.json
+├── tsconfig.app.json
+├── package-lock.json
+├── index.html
+├── README.md
+├── tsconfig.json
+├── package.json
+├── netlify.yaml
+├── public
+│   └── vite.svg
+├── eslint.config.js
+└── src
+    ├── vite-env.d.ts
+    ├── App.css
+    ├── components
+    │   ├── UserList.tsx
+    │   └── UserForm.tsx
+    ├── index.css
+    ├── App.tsx
+    ├── assets
+    │   └── react.svg
+    └── main.tsx
+
+```
+
+`/home/suhas/Desktop/test/frontend/vite.config.ts`:
+
+```ts
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
+
+// https://vite.dev/config/
+export default defineConfig({
+  plugins: [
+    react(),
+    tailwindcss(),
+  ],
+})
+
+```
+
+`/home/suhas/Desktop/test/frontend/tsconfig.node.json`:
+
+```json
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
+    "target": "ES2023",
+    "lib": ["ES2023"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+
+    /* Linting */
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedSideEffectImports": true
+  },
+  "include": ["vite.config.ts"]
+}
+
+```
+
+`/home/suhas/Desktop/test/frontend/tsconfig.app.json`:
+
+```json
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "target": "ES2022",
+    "useDefineForClassFields": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
+
+    /* Linting */
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedSideEffectImports": true
+  },
+  "include": ["src"]
+}
+
+```
+
+`/home/suhas/Desktop/test/frontend/package-lock.json`:
+
+
+
+```
+
+`/home/suhas/Desktop/test/frontend/index.html`:
+
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vite + React + TS</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
+```
+
+`/home/suhas/Desktop/test/frontend/README.md`:
+
+```md
+# React + TypeScript + Vite
+
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+
+Currently, two official plugins are available:
+
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+
+## Expanding the ESLint configuration
+
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+
+```js
+export default tseslint.config([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+
+      // Remove tseslint.configs.recommended and replace with this
+      ...tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      ...tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      ...tseslint.configs.stylisticTypeChecked,
+
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+```
+
+You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
+
+export default tseslint.config([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+```
+
+```
+
+`/home/suhas/Desktop/test/frontend/tsconfig.json`:
+
+```json
+{
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "./tsconfig.node.json" }
+  ]
+}
+
+```
+
+`/home/suhas/Desktop/test/frontend/package.json`:
+
+```json
+{
+  "name": "frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.1.12",
+    "axios": "^1.11.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.33.0",
+    "@types/react": "^19.1.10",
+    "@types/react-dom": "^19.1.7",
+    "@vitejs/plugin-react": "^5.0.0",
+    "eslint": "^9.33.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.20",
+    "globals": "^16.3.0",
+    "tailwindcss": "^4.1.12",
+    "typescript": "~5.8.3",
+    "typescript-eslint": "^8.39.1",
+    "vite": "^6.0.0"
+  }
+}
+
+```
+
+`/home/suhas/Desktop/test/frontend/netlify.yaml`:
+
+```yaml
+[build]
+    command = "npm run build"
+    publish = "/build"
+    base = "/"
+
+[[redirects]]
+    from = "/*"
+    to = "/index.html"
+    status = 200
+[build.environment]
+  NPM_FLAGS = "--legacy-peer-deps"
+```
+
+`/home/suhas/Desktop/test/frontend/public/vite.svg`:
+
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--logos" width="31.88" height="32" preserveAspectRatio="xMidYMid meet" viewBox="0 0 256 257"><defs><linearGradient id="IconifyId1813088fe1fbc01fb466" x1="-.828%" x2="57.636%" y1="7.652%" y2="78.411%"><stop offset="0%" stop-color="#41D1FF"></stop><stop offset="100%" stop-color="#BD34FE"></stop></linearGradient><linearGradient id="IconifyId1813088fe1fbc01fb467" x1="43.376%" x2="50.316%" y1="2.242%" y2="89.03%"><stop offset="0%" stop-color="#FFEA83"></stop><stop offset="8.333%" stop-color="#FFDD35"></stop><stop offset="100%" stop-color="#FFA800"></stop></linearGradient></defs><path fill="url(#IconifyId1813088fe1fbc01fb466)" d="M255.153 37.938L134.897 252.976c-2.483 4.44-8.862 4.466-11.382.048L.875 37.958c-2.746-4.814 1.371-10.646 6.827-9.67l120.385 21.517a6.537 6.537 0 0 0 2.322-.004l117.867-21.483c5.438-.991 9.574 4.796 6.877 9.62Z"></path><path fill="url(#IconifyId1813088fe1fbc01fb467)" d="M185.432.063L96.44 17.501a3.268 3.268 0 0 0-2.634 3.014l-5.474 92.456a3.268 3.268 0 0 0 3.997 3.378l24.777-5.718c2.318-.535 4.413 1.507 3.936 3.838l-7.361 36.047c-.495 2.426 1.782 4.5 4.151 3.78l15.304-4.649c2.372-.72 4.652 1.36 4.15 3.788l-11.698 56.621c-.732 3.542 3.979 5.473 5.943 2.437l1.313-2.028l72.516-144.72c1.215-2.423-.88-5.186-3.54-4.672l-25.505 4.922c-2.396.462-4.435-1.77-3.759-4.114l16.646-57.705c.677-2.35-1.37-4.583-3.769-4.113Z"></path></svg>
+```
+
+`/home/suhas/Desktop/test/frontend/eslint.config.js`:
+
+```js
+import js from '@eslint/js'
+import globals from 'globals'
+import reactHooks from 'eslint-plugin-react-hooks'
+import reactRefresh from 'eslint-plugin-react-refresh'
+import tseslint from 'typescript-eslint'
+import { globalIgnores } from 'eslint/config'
+
+export default tseslint.config([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      js.configs.recommended,
+      tseslint.configs.recommended,
+      reactHooks.configs['recommended-latest'],
+      reactRefresh.configs.vite,
+    ],
+    languageOptions: {
+      ecmaVersion: 2020,
+      globals: globals.browser,
+    },
+  },
+])
+
+```
+
+`/home/suhas/Desktop/test/frontend/src/vite-env.d.ts`:
+
+```ts
+/// <reference types="vite/client" />
+
+```
+
+`/home/suhas/Desktop/test/frontend/src/App.css`:
+
+```css
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+```
+
+`/home/suhas/Desktop/test/frontend/src/components/UserList.tsx`:
+
+```tsx
+import type { User } from "./UserForm";
+
+interface Props {
+    users: User[];
+    onUpdate: (user: User) => void;
+    onDelete: (id: string) => void;
+}
+
+export default function UserList({ users, onUpdate, onDelete }: Props) {
+    return (
+        <div className="mt-6">
+            <h2 className="text-xl font-semibold mb-2">User List</h2>
+            <div className="overflow-x-auto">
+                <table className="min-w-full bg-white shadow-md rounded-lg border">
+                    <thead className="bg-gray-100 text-gray-700">
+                        <tr>
+                            <th className="px-4 py-2 text-left">Name</th>
+                            <th className="px-4 py-2 text-left">Email</th>
+                            <th className="px-4 py-2 text-left">Location</th>
+                            <th className="px-4 py-2 text-left">Session Token</th>
+                            <th className="px-4 py-2 text-left">Access Token</th>
+                            <th className="px-4 py-2 text-left">bbCandidateId</th>
+                            <th className="px-4 py-2 text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {users.length === 0 ? (
+                            <tr>
+                                <td
+                                    colSpan={7}
+                                    className="text-center py-4 text-gray-500 italic"
+                                >
+                                    No users added yet.
+                                </td>
+                            </tr>
+                        ) : (
+                            users.map(user => (
+                                <tr key={user.id} className="border-t hover:bg-gray-50">
+                                    <td className="px-4 py-2">{user.name}</td>
+                                    <td className="px-4 py-2">{user.email}</td>
+                                    <td className="px-4 py-2">{user.location}</td>
+                                    <td className="px-4 py-2 truncate max-w-xs">
+                                        {user.sessionToken.slice(0,15)+'...'}
+                                    </td>
+                                    <td className="px-4 py-2 truncate max-w-xs">
+                                        {user.accessToken.slice(0,15)+'...'}
+                                    </td>
+                                    <td className="px-4 py-2">{user.bbCandidateId.slice(0,15)+'...'}</td>
+                                    <td className="px-4 py-2 space-x-2 text-center">
+                                        <button
+                                            onClick={() => onUpdate(user)}
+                                            className="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600"
+                                        >
+                                            Update
+                                        </button>
+                                        <button
+                                            onClick={() => onDelete(user.id!)}
+                                            className="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600"
+                                        >
+                                            Delete
+                                        </button>
+                                    </td>
+                                </tr>
+                            ))
+                        )}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    );
+}
+
+```
+
+`/home/suhas/Desktop/test/frontend/src/components/UserForm.tsx`:
+
+```tsx
+import React, { useEffect, useState } from "react";
+import axios from "axios";
+import UserList from "./UserList";
+
+export interface User {
+    id?: string;
+    name: string;
+    email: string;
+    location: string;
+    sessionToken: string;
+    accessToken: string;
+    bbCandidateId: string;
+}
+
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+const START_JOB_HUNT_URLS = (import.meta.env.VITE_START_JOB_SERVICE_URLS || "")
+    .split(",")
+    .map((url:any) => url.trim())
+    .filter(Boolean);
+
+
+export default function UserForm() {
+    const [users, setUsers] = useState<User[]>([]);
+    const [editingUser, setEditingUser] = useState<User | null>(null);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState<string | null>(null);
+    const locationOptions = [
+        "Any",
+        "Cambridge, ON",
+        "Hamilton, ON",
+        "Bolton, ON",
+        "Malton, ON",
+        "Caledon, ON",
+        "Brampton, ON",
+        "Mississauga, ON",
+        "Etobicoke, ON",
+        "Scarborough, ON",
+        "Ajex, ON",
+        "Whitby, ON",
+        "Richmond hill, ON",
+        "Granville, NY"
+    ];
+
+
+    const [formData, setFormData] = useState<User>({
+        name: "",
+        email: "",
+        location: "",
+        sessionToken: "",
+        accessToken: "",
+        bbCandidateId: "",
+    });
+
+    // ✅ Fetch users only once
+    useEffect(() => {
+        const fetchUsers = async () => {
+            try {
+                const res = await axios.get(`${API_BASE_URL}/users`);
+                setUsers(res.data);
+            } catch (err) {
+                console.error("Failed to fetch users", err);
+            }
+        };
+        fetchUsers();
+    }, []);
+
+    // ✅ Fill form when editing a user
+    useEffect(() => {
+        if (editingUser) {
+            setFormData(editingUser);
+        }
+    }, [editingUser]);
+
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+        setFormData({ ...formData, [e.target.name]: e.target.value });
+    };
+
+    const handleSubmit = async (e: React.FormEvent) => {
+        e.preventDefault();
+        setLoading(true);
+        setError(null);
+
+        try {
+            if (editingUser) {
+                // ✅ Update user
+                console.log(formData)
+                const res = await axios.post(
+                    `${API_BASE_URL}/user`,
+                    formData
+                );
+                setUsers((prev) =>
+                    prev.map((u) => (u.id === editingUser.id ? res.data : u))
+                );
+            } else {
+                // ✅ Add new user
+                const res = await axios.post(`${API_BASE_URL}/user`, formData);
+                setUsers((prev) => [...prev, res.data]);
+            }
+
+            // reset
+            setFormData({
+                name: "",
+                email: "",
+                location: "",
+                sessionToken: "",
+                accessToken: "",
+                bbCandidateId: "",
+            });
+            setEditingUser(null);
+        } catch (err: any) {
+            setError(err.message || "Failed to save user");
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const deleteUser = async (id: string) => {
+        try {
+            await axios.delete(`${API_BASE_URL}/user/${id}`);
+            setUsers((prev) => prev.filter((u) => u.id !== id));
+        } catch (err) {
+            console.error("Failed to delete user", err);
+        }
+    };
+
+    return (
+        <>
+            <form
+                onSubmit={handleSubmit}
+                className="bg-white shadow-md rounded-lg p-4 space-y-4"
+            >
+                <input
+                    type="text"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    placeholder="Name"
+                    className="border px-3 py-2 w-full rounded"
+                />
+                <input
+                    type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    placeholder="Email"
+                    className="border px-3 py-2 w-full rounded"
+                />
+                {/* Location dropdown */}
+                <select
+                    name="location"
+                    value={formData.location}
+                    onChange={handleChange}
+                    className="border px-3 py-2 w-full rounded"
+                >
+                    <option value="">Select Location</option>
+                    {locationOptions.map((loc) => (
+                        <option key={loc} value={loc}>
+                            {loc}
+                        </option>
+                    ))}
+                </select>
+                <input
+                    type="text"
+                    name="sessionToken"
+                    value={formData.sessionToken}
+                    onChange={handleChange}
+                    placeholder="Session Token"
+                    className="border px-3 py-2 w-full rounded"
+                />
+                <input
+                    type="text"
+                    name="accessToken"
+                    value={formData.accessToken}
+                    onChange={handleChange}
+                    placeholder="Access Token"
+                    className="border px-3 py-2 w-full rounded"
+                />
+                <input
+                    type="text"
+                    name="bbCandidateId"
+                    value={formData.bbCandidateId}
+                    onChange={handleChange}
+                    placeholder="BB Candidate ID"
+                    className="border px-3 py-2 w-full rounded"
+                />
+
+                <button
+                    type="submit"
+                    disabled={loading}
+                    className="bg-blue-500 text-white px-4 py-2 rounded w-full disabled:opacity-50"
+                >
+                    {loading
+                        ? "Saving..."
+                        : editingUser
+                            ? "Update User"
+                            : "Add User"}
+                </button>
+
+                {error && <p className="text-red-500 text-sm mt-2">{error}</p>}
+
+            </form>
+            <div className="flex space-x-10 mx-5">
+                <button className="bg-green-500 text-white px-4 py-2 rounded w-full disabled:opacity-50"
+                    onClick={() => {
+                        START_JOB_HUNT_URLS.map((url: any) => {
+                            axios.post(url+"/start");
+                        })
+                    }}
+                >Start</button>
+                <button className="bg-red-500 text-white px-4 py-2 rounded w-full disabled:opacity-50"
+                    onClick={() => {
+                        START_JOB_HUNT_URLS.map((url: any) => {
+                            axios.post(url + "/stop");
+                        })
+                    }}
+                >Stop</button>
+            </div>
+
+            <UserList
+                users={users}
+                onUpdate={(user) => setEditingUser(user)}
+                onDelete={(id) => deleteUser(id)}
+            />
+        </>
+    );
+}
+
+```
+
+`/home/suhas/Desktop/test/frontend/src/index.css`:
+
+```css
+@import "tailwindcss";
+
+```
+
+`/home/suhas/Desktop/test/frontend/src/App.tsx`:
+
+```tsx
+import UserForm from "./components/UserForm";
+
+export default function App() {
+  
+  return (
+    <div className="min-h-screen bg-gray-50 p-6">
+      <h1 className="text-2xl font-bold mb-4">Admin User Management</h1>
+      <UserForm/>
+    </div>
+  );
+}
+
+```
+
+`/home/suhas/Desktop/test/frontend/src/assets/react.svg`:
+
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--logos" width="35.93" height="32" preserveAspectRatio="xMidYMid meet" viewBox="0 0 256 228"><path fill="#00D8FF" d="M210.483 73.824a171.49 171.49 0 0 0-8.24-2.597c.465-1.9.893-3.777 1.273-5.621c6.238-30.281 2.16-54.676-11.769-62.708c-13.355-7.7-35.196.329-57.254 19.526a171.23 171.23 0 0 0-6.375 5.848a155.866 155.866 0 0 0-4.241-3.917C100.759 3.829 77.587-4.822 63.673 3.233C50.33 10.957 46.379 33.89 51.995 62.588a170.974 170.974 0 0 0 1.892 8.48c-3.28.932-6.445 1.924-9.474 2.98C17.309 83.498 0 98.307 0 113.668c0 15.865 18.582 31.778 46.812 41.427a145.52 145.52 0 0 0 6.921 2.165a167.467 167.467 0 0 0-2.01 9.138c-5.354 28.2-1.173 50.591 12.134 58.266c13.744 7.926 36.812-.22 59.273-19.855a145.567 145.567 0 0 0 5.342-4.923a168.064 168.064 0 0 0 6.92 6.314c21.758 18.722 43.246 26.282 56.54 18.586c13.731-7.949 18.194-32.003 12.4-61.268a145.016 145.016 0 0 0-1.535-6.842c1.62-.48 3.21-.974 4.76-1.488c29.348-9.723 48.443-25.443 48.443-41.52c0-15.417-17.868-30.326-45.517-39.844Zm-6.365 70.984c-1.4.463-2.836.91-4.3 1.345c-3.24-10.257-7.612-21.163-12.963-32.432c5.106-11 9.31-21.767 12.459-31.957c2.619.758 5.16 1.557 7.61 2.4c23.69 8.156 38.14 20.213 38.14 29.504c0 9.896-15.606 22.743-40.946 31.14Zm-10.514 20.834c2.562 12.94 2.927 24.64 1.23 33.787c-1.524 8.219-4.59 13.698-8.382 15.893c-8.067 4.67-25.32-1.4-43.927-17.412a156.726 156.726 0 0 1-6.437-5.87c7.214-7.889 14.423-17.06 21.459-27.246c12.376-1.098 24.068-2.894 34.671-5.345a134.17 134.17 0 0 1 1.386 6.193ZM87.276 214.515c-7.882 2.783-14.16 2.863-17.955.675c-8.075-4.657-11.432-22.636-6.853-46.752a156.923 156.923 0 0 1 1.869-8.499c10.486 2.32 22.093 3.988 34.498 4.994c7.084 9.967 14.501 19.128 21.976 27.15a134.668 134.668 0 0 1-4.877 4.492c-9.933 8.682-19.886 14.842-28.658 17.94ZM50.35 144.747c-12.483-4.267-22.792-9.812-29.858-15.863c-6.35-5.437-9.555-10.836-9.555-15.216c0-9.322 13.897-21.212 37.076-29.293c2.813-.98 5.757-1.905 8.812-2.773c3.204 10.42 7.406 21.315 12.477 32.332c-5.137 11.18-9.399 22.249-12.634 32.792a134.718 134.718 0 0 1-6.318-1.979Zm12.378-84.26c-4.811-24.587-1.616-43.134 6.425-47.789c8.564-4.958 27.502 2.111 47.463 19.835a144.318 144.318 0 0 1 3.841 3.545c-7.438 7.987-14.787 17.08-21.808 26.988c-12.04 1.116-23.565 2.908-34.161 5.309a160.342 160.342 0 0 1-1.76-7.887Zm110.427 27.268a347.8 347.8 0 0 0-7.785-12.803c8.168 1.033 15.994 2.404 23.343 4.08c-2.206 7.072-4.956 14.465-8.193 22.045a381.151 381.151 0 0 0-7.365-13.322Zm-45.032-43.861c5.044 5.465 10.096 11.566 15.065 18.186a322.04 322.04 0 0 0-30.257-.006c4.974-6.559 10.069-12.652 15.192-18.18ZM82.802 87.83a323.167 323.167 0 0 0-7.227 13.238c-3.184-7.553-5.909-14.98-8.134-22.152c7.304-1.634 15.093-2.97 23.209-3.984a321.524 321.524 0 0 0-7.848 12.897Zm8.081 65.352c-8.385-.936-16.291-2.203-23.593-3.793c2.26-7.3 5.045-14.885 8.298-22.6a321.187 321.187 0 0 0 7.257 13.246c2.594 4.48 5.28 8.868 8.038 13.147Zm37.542 31.03c-5.184-5.592-10.354-11.779-15.403-18.433c4.902.192 9.899.29 14.978.29c5.218 0 10.376-.117 15.453-.343c-4.985 6.774-10.018 12.97-15.028 18.486Zm52.198-57.817c3.422 7.8 6.306 15.345 8.596 22.52c-7.422 1.694-15.436 3.058-23.88 4.071a382.417 382.417 0 0 0 7.859-13.026a347.403 347.403 0 0 0 7.425-13.565Zm-16.898 8.101a358.557 358.557 0 0 1-12.281 19.815a329.4 329.4 0 0 1-23.444.823c-7.967 0-15.716-.248-23.178-.732a310.202 310.202 0 0 1-12.513-19.846h.001a307.41 307.41 0 0 1-10.923-20.627a310.278 310.278 0 0 1 10.89-20.637l-.001.001a307.318 307.318 0 0 1 12.413-19.761c7.613-.576 15.42-.876 23.31-.876H128c7.926 0 15.743.303 23.354.883a329.357 329.357 0 0 1 12.335 19.695a358.489 358.489 0 0 1 11.036 20.54a329.472 329.472 0 0 1-11 20.722Zm22.56-122.124c8.572 4.944 11.906 24.881 6.52 51.026c-.344 1.668-.73 3.367-1.15 5.09c-10.622-2.452-22.155-4.275-34.23-5.408c-7.034-10.017-14.323-19.124-21.64-27.008a160.789 160.789 0 0 1 5.888-5.4c18.9-16.447 36.564-22.941 44.612-18.3ZM128 90.808c12.625 0 22.86 10.235 22.86 22.86s-10.235 22.86-22.86 22.86s-22.86-10.235-22.86-22.86s10.235-22.86 22.86-22.86Z"></path></svg>
+```
+
+`/home/suhas/Desktop/test/frontend/src/main.tsx`:
+
+```tsx
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import './index.css'
+import App from './App.tsx'
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+)
+
+```
+
+
+
+Project Path: amazon node version
+
+Source Tree:
+
+```
+amazon node version
+├── tsconfig.tsbuildinfo
+├── package-lock.json
+├── tsconfig.json
+├── package.json
+├── prisma
+│   └── schema.prisma
+└── src
+    ├── utils
+    │   ├── getJobs
+    │   │   ├── getUsJob.ts
+    │   │   └── getCanadaJobs.ts
+    │   ├── createApplication
+    │   │   └── index.ts
+    │   ├── index.ts
+    │   └── getShift
+    │       └── index.ts
+    ├── consts
+    │   └── index.ts
+    └── index.ts
+
+```
+
+`/home/suhas/Desktop/test/amazon node version/tsconfig.tsbuildinfo`:
+
+```tsbuildinfo
+{"root":["./src/index.ts","./src/consts/index.ts","./src/utils/index.ts","./src/utils/createapplication/index.ts","./src/utils/getjobs/getcanadajobs.ts","./src/utils/getjobs/getusjob.ts","./src/utils/getshift/index.ts"],"version":"5.7.3"}
+```
+
+`/home/suhas/Desktop/test/amazon node version/package-lock.json`:
+
+
+`/home/suhas/Desktop/test/amazon node version/tsconfig.json`:
+
+`
+
+`/home/suhas/Desktop/test/amazon node version/package.json`:
+
+```json
+{
+  "name": "amazon-node-version",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc",
+    "postinstall": "prisma generate",
+    "start": "node dist/index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@prisma/client": "^6.14.0",
+    "@types/express": "^5.0.3",
+    "axios": "^1.11.0",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "node-telegram-bot-api": "^0.66.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.2"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/node": "^24.3.0",
+    "@types/node-telegram-bot-api": "^0.64.10",
+    "prisma": "^6.14.0"
+  }
+}
+
+```
+
+`/home/suhas/Desktop/test/amazon node version/prisma/schema.prisma`:
+
+```prisma
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String @id @default(auto()) @map("_id") @db.ObjectId
+  name         String
+  email        String
+  location     String
+  sessionToken String?
+  accessToken  String?
+  bbCandidateId  String?
+}
+
+```
+
+`/home/suhas/Desktop/test/amazon node version/src/utils/getJobs/getUsJob.ts`:
+
+```ts
+import axios from "axios";
+
+export async function getJobsFromUS({url, headers}:{url: string, headers: Record<string, string>}): Promise<any> {
+  // Request payload
+  const data = {
+    query: `
+      query searchJobCardsByLocation($searchJobRequest: SearchJobRequest!) {
+        searchJobCardsByLocation(searchJobRequest: $searchJobRequest) {
+          nextToken
+          jobCards {
+            jobId
+            language
+            dataSource
+            requisitionType
+            jobTitle
+            jobType
+            employmentType
+            city
+            state
+            postalCode
+            locationName
+            totalPayRateMin
+            totalPayRateMax
+            tagLine
+            bannerText
+            image
+            jobPreviewVideo
+            distance
+            featuredJob
+            bonusJob
+            bonusPay
+            scheduleCount
+            currencyCode
+            geoClusterDescription
+            surgePay
+            jobTypeL10N
+            employmentTypeL10N
+            bonusPayL10N
+            surgePayL10N
+            totalPayRateMinL10N
+            totalPayRateMaxL10N
+            distanceL10N
+            monthlyBasePayMin
+            monthlyBasePayMinL10N
+            monthlyBasePayMax
+            monthlyBasePayMaxL10N
+            jobContainerJobMetaL1
+            virtualLocation
+            poolingEnabled
+            __typename
+          }
+          __typename
+        }
+      }
+    `,
+    variables: {
+      searchJobRequest: {
+        locale: "en-US",
+        country: "United States",
+        keyWords: "",
+        equalFilters: [
+          {
+            key: "scheduleRequiredLanguage",
+            val: "en-US",
+          },
+        ],
+        containFilters: [
+          {
+            key: "isPrivateSchedule",
+            val: ["false"],
+          },
+        ],
+        rangeFilters: [
+          {
+            key: "hoursPerWeek",
+            range: {
+              minimum: 0,
+              maximum: 80,
+            },
+          },
+        ],
+        orFilters: [],
+        dateFilters: [
+          {
+            key: "firstDayOnSite",
+            range: {
+              startDate: "2025-07-16",
+            },
+          },
+        ],
+        sorters: [
+          {
+            fieldName: "totalPayRateMax",
+            ascending: "false",
+          },
+        ],
+        pageSize: 100,
+        consolidateSchedule: true,
+      },
+    },
+  };
+
+  try {
+    const response = await axios.post(url, data, { headers });
+    return response.data;
+  } catch (error: any) {
+    console.error("Request failed:", error.message);
+    if (error.response) {
+      console.error("Response content:", error.response.data);
+    }
+    throw error;
+  }
+}
+
+```
+
+`/home/suhas/Desktop/test/amazon node version/src/utils/getJobs/getCanadaJobs.ts`:
+
+```ts
+// utils/get_jobs/get_ca_jobs.ts
+import axios from "axios";
+
+export async function getJobsFromCA({url, headers}:{url: string, headers: Record<string, string>}) {
+  // GraphQL payload
+  const data = {
+    query: `query searchJobCardsByLocation($searchJobRequest: SearchJobRequest!) {
+      searchJobCardsByLocation(searchJobRequest: $searchJobRequest) {
+        nextToken
+        jobCards {
+          jobId
+          language
+          dataSource
+          requisitionType
+          jobTitle
+          jobType
+          employmentType
+          city
+          state
+          postalCode
+          locationName
+          totalPayRateMin
+          totalPayRateMax
+          tagLine
+          bannerText
+          image
+          jobPreviewVideo
+          distance
+          featuredJob
+          bonusJob
+          bonusPay
+          scheduleCount
+          currencyCode
+          geoClusterDescription
+          surgePay
+          jobTypeL10N
+          employmentTypeL10N
+          bonusPayL10N
+          surgePayL10N
+          totalPayRateMinL10N
+          totalPayRateMaxL10N
+          distanceL10N
+          monthlyBasePayMin
+          monthlyBasePayMinL10N
+          monthlyBasePayMax
+          monthlyBasePayMaxL10N
+          jobContainerJobMetaL1
+          virtualLocation
+          poolingEnabled
+          __typename
+        }
+        __typename
+      }
+    }`,
+    variables: {
+      searchJobRequest: {
+        locale: "en-CA",
+        country: "Canada",
+        pageSize: 100,
+        sorters: [
+          {
+            fieldName: "totalPayRateMax",
+            ascending: "false",
+          },
+        ],
+        dateFilters: [
+          {
+            key: "firstDayOnSite",
+            range: {
+              startDate: "2025-07-16",
+            },
+          },
+        ],
+      },
+    },
+  };
+
+  try {
+    // Send POST request
+    const response = await axios.post(url, data, { headers });
+
+    // Return parsed response
+    return response.data;
+  } catch (error: any) {
+    if (error.response) {
+      console.error("Request failed:", error.response.status, error.response.data);
+    } else {
+      console.error("Request failed:", error.message);
+    }
+    return null;
+  }
+}
+
+```
+
+`/home/suhas/Desktop/test/amazon node version/src/utils/createApplication/index.ts`:
+
+```ts
+// index.ts
+import axios from "axios";
+import { sendMessage } from "..";
+
+interface CreateApplicationPayload {
+  jobId: string;
+  dspEnabled: boolean;
+  scheduleId: string;
+  candidateId: string;
+  activeApplicationCheckEnabled: boolean;
+}
+
+interface JobData {
+  jobTitle: string;
+  locationName: string;
+  jobType: string;
+  employmentType: string;
+}
+
+export async function createApplication(
+  jobId: string,
+  scheduleId: string,
+  bbCandidateId: string,
+  accessToken: string,
+  API_URL: string,
+  jobData: JobData,
+  cookie: string
+): Promise<boolean> { 
+  const payload: CreateApplicationPayload = {
+    jobId,
+    dspEnabled: true,
+    scheduleId,
+    candidateId: bbCandidateId,
+    activeApplicationCheckEnabled: true,
+  };
+
+
+
+  try {
+    const response = await axios.post(API_URL, payload, {
+      headers: {
+        accept: "application/json, text/plain, */*",
+        cookie: cookie,
+        authorization: accessToken,
+        "bb-ui-version": "bb-ui-v2",
+        "cache-control": "no-cache",
+        "content-type": "application/json;charset=UTF-8",
+        origin: "https://hiring.amazon.com",
+        pragma: "no-cache",
+        referer: `https://hiring.amazon.com/application/us/?CS=true&jobId=${jobId}&locale=en-US&scheduleId=${scheduleId}&ssoEnabled=1`,
+        "user-agent":
+          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36",
+      },
+      withCredentials: true,
+    });
+
+    console.log("response--->",response.data)
+
+    if(response.status === 200 || response.status === 201){
+      const notification = {
+          Title: jobData.jobTitle,
+          Location: jobData.locationName,
+          Type: jobData.jobType,
+          Employment_Type: jobData.employmentType,
+      } 
+      console.log("✅ Application created:");
+      sendMessage(notification)
+    }
+    return true;
+  } catch (error: any) { 
+    console.log("error",error);
+    console.error("❌ Error creating application:");
+    return false;
+  }
+}
+
+```
+
+`/home/suhas/Desktop/test/amazon node version/src/utils/index.ts`:
+
+```ts
+import { bot, user_ids } from "../consts";
+
+// utils/jwtUtils.ts
+export async function sendMessage(text: any) {
+  try {
+
+    const msg = `————————————————
+      📍 ${text.Location}
+      🦺 ${text.Title}
+      🗓 ${text.Type}
+      🕒 Schedule Count: ${text.Employement_Type}
+      reminder to complete the application - darshan solanki
+      ————————————————`;
+
+    await Promise.all(
+      user_ids.map(user => bot.sendMessage(user, msg))
+    );
+    console.log("Message sent to all!");
+  } catch (err: any) {
+    console.error("Error:", err.message);
+  }
+}
+
+```
+
+`/home/suhas/Desktop/test/amazon node version/src/utils/getShift/index.ts`:
+
+```ts
+import axios from "axios";
+import { COMMON_HEADERS } from "../../consts";
+
+interface ScheduleCard {
+  scheduleId: string;
+  jobId: string;
+  externalJobTitle: string;
+  hireStartDate: string;
+  hoursPerWeek: number;
+  city: string;
+  state: string;
+  postalCode: string;
+  basePayL10N: string;
+  signOnBonusL10N: string;
+  totalPayRateL10N: string;
+  firstDayOnSiteL10N: string;
+}
+
+interface SearchScheduleResponse {
+  data: {
+    searchScheduleCards: {
+      nextToken?: string;
+      scheduleCards: ScheduleCard[];
+    };
+  };
+}
+
+export async function getSchedulesForJob(jobId: string): Promise<ScheduleCard[] | null> {
+  const start = Date.now();
+
+  const url = "https://e5mquma77feepi2bdn4d6h3mpu.appsync-api.us-east-1.amazonaws.com/graphql";
+
+  const graphqlQuery = `
+    query searchScheduleCards($searchScheduleRequest: SearchScheduleRequest!) {
+      searchScheduleCards(searchScheduleRequest: $searchScheduleRequest) {
+        nextToken
+        scheduleCards {
+          scheduleId
+          jobId
+          externalJobTitle
+          hireStartDate
+          hoursPerWeek
+          city
+          state
+          postalCode
+          basePayL10N
+          signOnBonusL10N
+          totalPayRateL10N
+          firstDayOnSiteL10N
+        }
+      }
+    }
+  `;
+
+  const today = new Date().toISOString().split("T")[0]; // YYYY-MM-DD
+
+  const variables = {
+    searchScheduleRequest: {
+      locale: "en-US",
+      country: "United States",
+      keyWords: "",
+      equalFilters: [],
+      containFilters: [{ key: "isPrivateSchedule", val: ["false"] }],
+      rangeFilters: [{ key: "hoursPerWeek", range: { minimum: 0, maximum: 80 } }],
+      orFilters: [],
+      dateFilters: [{ key: "firstDayOnSite", range: { startDate: today } }],
+      sorters: [{ fieldName: "totalPayRateMax", ascending: "false" }],
+      pageSize: 1000,
+      jobId: jobId,
+      consolidateSchedule: true,
+    },
+  };
+
+  try {
+    const response = await axios.post<SearchScheduleResponse>(
+      url,
+      { query: graphqlQuery, variables },
+      { headers: COMMON_HEADERS }
+    );
+
+    const end = Date.now();
+    console.log("get the shift in", (end - start) / 1000, "seconds");
+
+    if (response.status === 200) {
+      return response.data?.data?.searchScheduleCards?.scheduleCards || [];
+    } else {
+      console.error("Request failed:", response.status);
+      return null;
+    }
+  } catch (err: any) {
+    console.error("Error fetching schedules:", err.message);
+    return null;
+  }
+}
+
+```
+
+`/home/suhas/Desktop/test/amazon node version/src/consts/index.ts`:
+
+```ts
+import TelegramBot from "node-telegram-bot-api";
+// constants.ts
+export const AUTH_TOKEN_TEMPLATE = "Bearer Status|logged-in|Session|{TOKEN}";
+
+// Common headers (US version)
+export const COMMON_HEADERS: Record<string, string> = {
+  accept: "*/*",
+  authorization: "{AUTH_TOKEN}",
+  "cache-control": "no-cache",
+  "content-type": "application/json",
+  country: "United States",
+  iscanary: "false",
+  origin: "https://hiring.amazon.com",
+  pragma: "no-cache",
+  priority: "u=1, i",
+  referer: "https://hiring.amazon.com/",
+  "sec-ch-ua": '"Opera";v="120", "Not-A.Brand";v="8", "Chromium";v="135"',
+  "sec-ch-ua-mobile": "?0",
+  "sec-ch-ua-platform": '"Windows"',
+  "sec-fetch-dest": "empty",
+  "sec-fetch-mode": "cors",
+  "sec-fetch-site": "cross-site",
+  "user-agent":
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0",
+};
+
+export function generateHeaderWithAuthToken(newToken: string) {
+  // replace {TOKEN} with the new one
+  const AUTH_TOKEN = AUTH_TOKEN_TEMPLATE.replace("{TOKEN}", newToken);
+  const headers = { ...COMMON_HEADERS };
+  headers.authorization = headers.authorization.replace("{AUTH_TOKEN}", AUTH_TOKEN);
+  return headers
+}
+
+// API endpoint
+export const url = "https://e5mquma77feepi2bdn4d6h3mpu.appsync-api.us-east-1.amazonaws.com/graphql";
+
+export const createApplicationURL = "https://hiring.amazon.com/application/api/candidate-application/ds/create-application/"
+
+export const bot = new TelegramBot("8055111234:AAFLqqfuxOcauYKAXXLlQFQQeNRVL81JubM")
+export const user_ids = ["1029190869", "1826294300"]
+```
+
+`/home/suhas/Desktop/test/amazon node version/src/index.ts`:
+
+```ts
+import express from "express";
+import { PrismaClient } from "@prisma/client";
+import bodyParser from "body-parser";
+import cors from "cors";
+
+import { getJobsFromUS } from "./utils/getJobs/getUsJob";
+import { getJobsFromCA } from "./utils/getJobs/getCanadaJobs";
+import { getSchedulesForJob } from "./utils/getShift";
+import { generateHeaderWithAuthToken } from "./consts";
+import { createApplication } from "./utils/createApplication";
+import { url, createApplicationURL } from "./consts";
+
+interface User {
+    id?: string;
+    name: string;
+    email: string;
+    location: string;
+    sessionToken: string;
+    accessToken: string;
+    bbCandidateId: string;
+    headers?: any;
+}
+
+const locationOptions = [
+    "Any",
+    "Cambridge, ON",
+    "Hamilton, ON",
+    "Bolton, ON",
+    "Malton, ON",
+    "Caledon, ON",
+    "Brampton, ON",
+    "Mississauga, ON",
+    "Etobicoke, ON",
+    "Scarborough, ON",
+    "Ajex, ON",
+    "Whitby, ON",
+    "Richmond hill, ON",
+    "Conklin, NY"
+];
+
+const app = express();
+const prisma = new PrismaClient();
+
+app.use(cors());
+app.use(express.json());
+app.use(bodyParser.json());
+
+// Global state
+let isRunning = false;
+let loopHandle: NodeJS.Timeout | null = null;
+let currentLocationIndex = 0;
+let availableLocations: string[] = [];
+let groupedUsers: Record<string, User[]> = {};
+
+// Maximum speed - no limits, no delays
+const LOOP_DELAY = 200; // Absolute 200ms - no compromise
+
+// Minimal caching for speed
+const schedulesCache = new Map<string, any[]>();
+const jobsCache = new Map<string, any[]>();
+
+// Performance tracking
+let processedCount = 0;
+let errorCount = 0;
+
+// Get schedules - cached but unlimited concurrent
+async function getSchedules(jobId: string): Promise<any[]> {
+    if (schedulesCache.has(jobId)) {
+        return schedulesCache.get(jobId) || [];
+    }
+
+    try {
+        const schedules = await getSchedulesForJob(jobId);
+        const data = schedules || [];
+        schedulesCache.set(jobId, data);
+        return data;
+    } catch (error) {
+        return [];
+    }
+}
+
+// Get jobs - cached but unlimited concurrent
+async function getJobs(user: User): Promise<any[]> {
+    const cacheKey = `${user.id}_${user.location}`;
+    
+    if (jobsCache.has(cacheKey)) {
+        return jobsCache.get(cacheKey) || [];
+    }
+
+    try {
+        const result = await getJobsFromCA({ url, headers: user.headers });
+            // const result = await getJobsFromUS({ url, headers: user.headers });
+        const jobCards = result?.data?.searchJobCardsByLocation?.jobCards || [];
+        jobsCache.set(cacheKey, jobCards);
+        return jobCards;
+    } catch (error) {
+        return [];
+    }
+}
+
+// Process single user - unlimited concurrent operations
+async function processUser(user: User): Promise<void> {
+    try {
+        const jobCards = await getJobs(user);
+        console.log("job cards---->",jobCards)
+        if (jobCards.length === 0) return;
+
+        // Process ALL jobs simultaneously - no limits
+        const allJobPromises = jobCards.map(async (job) => {
+            const jobInfo = {
+                jobId: job?.jobId,
+                jobTitle: job?.jobTitle,
+                jobType: job?.jobType,
+                employmentType: job?.employmentType,
+                locationName: job?.locationName,
+            };
+
+            // Quick location filter
+            if (user.location !== "Any" && jobInfo.locationName !== user.location) {
+                return [];
+            }
+
+            try {
+                const schedules = await getSchedules(jobInfo.jobId);
+                console.log("shifts---->",schedules)
+                // Create ALL applications simultaneously - no limits
+                const applicationPromises = schedules.map(async (schedule) => {
+                    try {
+                        await createApplication(
+                            jobInfo.jobId,
+                            schedule.scheduleId,
+                            user.bbCandidateId,
+                            user.accessToken,
+                            createApplicationURL,
+                            jobInfo,
+                            user.sessionToken
+                        );
+                        processedCount++;
+                    } catch (error) {
+                        errorCount++;
+                    }
+                });
+
+                await Promise.all(applicationPromises);
+                
+            } catch (error) {
+                errorCount++;
+            }
+        });
+
+        await Promise.all(allJobPromises);
+
+    } catch (error) {
+        errorCount++;
+    }
+}
+
+// Main processing - unlimited concurrent users
+async function main({ location, users }: { location: string, users: User[] }): Promise<void> {
+    if (!users || users.length === 0) return;
+
+    try {
+        // Process ALL users simultaneously - no limits, no delays
+        const allUserPromises = users.map(processUser);
+        await Promise.all(allUserPromises);
+        
+    } catch (error) {
+        errorCount++;
+    }
+}
+
+// Initialize users data
+async function initializeUsers(): Promise<void> {
+    try {
+        const usersData = await prisma.user.findMany();
+        groupedUsers = {};
+        availableLocations = [];
+
+        usersData.forEach((user: any) => {
+            const loc = user.location;
+            if (!groupedUsers[loc]) {
+                groupedUsers[loc] = [];
+                availableLocations.push(loc);
+            }
+            user.headers = generateHeaderWithAuthToken(user.sessionToken);
+            groupedUsers[loc].push(user);
+        });
+
+        console.log(`🚀 Initialized ${usersData.length} users across ${availableLocations.length} locations`);
+    } catch (error) {
+        console.error("Failed to initialize users:", error);
+    }
+}
+
+// Start ultra-fast processing
+async function startUltraFastLoop(): Promise<void> {
+    if (isRunning) return;
+    
+    isRunning = true;
+    await initializeUsers();
+    
+    console.log(`🚀 Starting MAXIMUM SPEED loop - 200ms intervals, NO LIMITS`);
+    
+    loopHandle = setInterval(async () => {
+        if (!isRunning || availableLocations.length === 0) return;
+
+        const location = availableLocations[currentLocationIndex];
+        const users = groupedUsers[location];
+        
+        if (users && users.length > 0) {
+            // Fire and forget - don't wait, maintain exact 200ms timing
+            main({ location, users }).catch(() => {}); // Silent error handling
+        }
+
+        // Move to next location immediately
+        currentLocationIndex = (currentLocationIndex + 1) % availableLocations.length;
+        
+    }, LOOP_DELAY); // Exact 200ms - no compromise
+    
+    console.log(`✅ MAXIMUM SPEED LOOP ACTIVE - 200ms cycles`);
+}
+
+// Performance stats (optional)
+setInterval(() => {
+    console.log(`⚡ Speed Stats: ${processedCount} processed, ${errorCount} errors, ${schedulesCache.size + jobsCache.size} cached`);
+}, 30000);
+
+// Start API
+app.post("/start", async (req, res) => {
+    try {
+        if (isRunning) {
+            return res.status(400).json({ message: "Maximum speed loop already running" });
+        }
+
+        await startUltraFastLoop();
+
+        res.json({ 
+            message: "MAXIMUM SPEED LOOP STARTED - 200ms, NO LIMITS",
+            delay: LOOP_DELAY,
+            locations: availableLocations.length,
+            totalUsers: Object.values(groupedUsers).reduce((sum, users) => sum + users.length, 0),
+            warning: "Running at maximum speed - no rate limiting"
+        });
+    } catch (error) {
+        console.error("Error starting loop:", error);
+        res.status(500).json({ message: "Server error" });
+    }
+});
+
+// Stop API
+app.post("/stop", async (req, res) => {
+    try {
+        if (!isRunning) {
+            return res.status(400).json({ message: "Loop is not running" });
+        }
+
+        isRunning = false;
+        if (loopHandle) {
+            clearInterval(loopHandle);
+            loopHandle = null;
+        }
+
+        schedulesCache.clear();
+        jobsCache.clear();
+
+        console.log("🛑 Maximum speed loop stopped");
+        res.json({ message: "Maximum speed loop stopped" });
+    } catch (error) {
+        console.error("Error stopping loop:", error);
+        res.status(500).json({ message: "Server error" });
+    }
+});
+
+// Status API
+app.get("/status", (req, res) => {
+    res.json({
+        isRunning,
+        mode: "MAXIMUM SPEED - NO LIMITS",
+        loopDelay: LOOP_DELAY,
+        currentLocation: isRunning && availableLocations.length > 0 ? availableLocations[currentLocationIndex] : null,
+        locationIndex: `${currentLocationIndex + 1}/${availableLocations.length}`,
+        totalLocations: availableLocations.length,
+        totalUsers: Object.values(groupedUsers).reduce((sum, users) => sum + users.length, 0),
+        cacheSize: schedulesCache.size + jobsCache.size,
+        performance: {
+            processed: processedCount,
+            errors: errorCount
+        }
+    });
+});
+
+// Restart API
+app.post("/restart", async (req, res) => {
+    try {
+        isRunning = false;
+        if (loopHandle) {
+            clearInterval(loopHandle);
+            loopHandle = null;
+        }
+
+        schedulesCache.clear();
+        jobsCache.clear();
+        processedCount = 0;
+        errorCount = 0;
+
+        await startUltraFastLoop();
+
+        res.json({ 
+            message: "Maximum speed loop restarted",
+            locations: availableLocations.length,
+            totalUsers: Object.values(groupedUsers).reduce((sum, users) => sum + users.length, 0)
+        });
+    } catch (error) {
+        console.error("Error restarting loop:", error);
+        res.status(500).json({ message: "Server error" });
+    }
+});
+
+// User CRUD operations
+app.post("/user", async (req, res) => {
+    const { id, name, email, location, sessionToken, accessToken, bbCandidateId } = req.body;
+
+    try {
+        let user;
+
+        if (id) {
+            user = await prisma.user.update({
+                where: { id },
+                data: { name, email, location, sessionToken, accessToken, bbCandidateId },
+            });
+        } else {
+            user = await prisma.user.create({
+                data: { name, email, location, sessionToken, accessToken, bbCandidateId },
+            });
+        }
+
+        if (isRunning) {
+            await initializeUsers();
+        }
+
+        res.json(user);
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ error: "Something went wrong" });
+    }
+});
+
+app.get("/users", async (req, res) => {
+    const users = await prisma.user.findMany();
+    res.json(users);
+});
+
+app.get("/user/:id", async (req, res) => {
+    try {
+        const user = await prisma.user.findUnique({ where: { id: req.params.id } });
+        if (!user) return res.status(404).json({ error: "User not found" });
+        res.json(user);
+    } catch (error) {
+        res.status(400).json({ error: "Invalid ID" });
+    }
+});
+
+app.delete("/user/:id", async (req, res) => {
+    try {
+        await prisma.user.delete({ where: { id: req.params.id } });
+        
+        if (isRunning) {
+            await initializeUsers();
+        }
+        
+        res.json({ message: "User deleted successfully" });
+    } catch (error) {
+        res.status(400).json({ error: "Invalid ID" });
+    }
+});
+
+const PORT = 4000;
+
+app.listen(PORT, async () => {
+    console.log(`🚀 Server running on http://localhost:${PORT}`);
+    console.log(`⚡ MAXIMUM SPEED MODE - 200ms loops, NO LIMITS!`);
+});
+```
