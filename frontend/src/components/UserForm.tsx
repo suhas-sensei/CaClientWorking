@@ -10,6 +10,7 @@ export interface User {
     sessionToken: string;
     accessToken: string;
     bbCandidateId: string;
+    cookie?: string;
 }
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
@@ -49,6 +50,7 @@ export default function UserForm() {
         sessionToken: "",
         accessToken: "",
         bbCandidateId: "",
+        cookie: "",
     });
 
     // ✅ Fetch users only once
@@ -105,6 +107,7 @@ export default function UserForm() {
                 sessionToken: "",
                 accessToken: "",
                 bbCandidateId: "",
+                cookie: "",
             });
             setEditingUser(null);
         } catch (err: any) {
@@ -181,6 +184,14 @@ export default function UserForm() {
                     value={formData.bbCandidateId}
                     onChange={handleChange}
                     placeholder="BB Candidate ID"
+                    className="border px-3 py-2 w-full rounded"
+                />
+                <input
+                    type="text"
+                    name="cookie"
+                    value={formData.cookie}
+                    onChange={handleChange}
+                    placeholder="Raw Cookie (optional: paste from hiring.amazon.ca)"
                     className="border px-3 py-2 w-full rounded"
                 />
 

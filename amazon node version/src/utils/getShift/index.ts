@@ -25,7 +25,7 @@ interface SearchScheduleResponse {
   };
 }
 
-export async function getSchedulesForJob(jobId: string): Promise<ScheduleCard[] | null> {
+export async function getSchedulesForJob(jobId: string, headers?: Record<string,string>): Promise<ScheduleCard[] | null> {
   const start = Date.now();
 
   const url = "https://e5mquma77feepi2bdn4d6h3mpu.appsync-api.us-east-1.amazonaws.com/graphql";
@@ -54,10 +54,11 @@ export async function getSchedulesForJob(jobId: string): Promise<ScheduleCard[] 
 
   const today = new Date().toISOString().split("T")[0]; // YYYY-MM-DD
 
+  const isUS = (headers?.country ?? "Canada") === "United States";
   const variables = {
     searchScheduleRequest: {
-      locale: "en-US",
-      country: "United States",
+      locale: isUS ? "en-US" : "en-CA",
+      country: isUS ? "United States" : "Canada",
       keyWords: "",
       equalFilters: [],
       containFilters: [{ key: "isPrivateSchedule", val: ["false"] }],
@@ -72,10 +73,13 @@ export async function getSchedulesForJob(jobId: string): Promise<ScheduleCard[] 
   };
 
   try {
+    const requestHeaders = headers ? { ...headers } : { ...COMMON_HEADERS };
+    requestHeaders["content-type"] = "application/json";
+
     const response = await axios.post<SearchScheduleResponse>(
       url,
       { query: graphqlQuery, variables },
-      { headers: COMMON_HEADERS }
+      { headers: requestHeaders }
     );
 
     const end = Date.now();

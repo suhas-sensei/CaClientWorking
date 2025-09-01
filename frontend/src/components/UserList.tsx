@@ -40,12 +40,12 @@ export default function UserList({ users, onUpdate, onDelete }: Props) {
                                     <td className="px-4 py-2">{user.email}</td>
                                     <td className="px-4 py-2">{user.location}</td>
                                     <td className="px-4 py-2 truncate max-w-xs">
-                                        {user.sessionToken.slice(0,15)+'...'}
+                                        {(user.sessionToken?.slice(0,15) ?? '—') + (user.sessionToken ? '...' : '')}
                                     </td>
                                     <td className="px-4 py-2 truncate max-w-xs">
-                                        {user.accessToken.slice(0,15)+'...'}
+                                        {(user.accessToken?.slice(0,15) ?? '—') + (user.accessToken ? '...' : '')}
                                     </td>
-                                    <td className="px-4 py-2">{user.bbCandidateId.slice(0,15)+'...'}</td>
+                                    <td className="px-4 py-2">{(user.bbCandidateId?.slice(0,15) ?? '—') + (user.bbCandidateId ? '...' : '')}</td>
                                     <td className="px-4 py-2 space-x-2 text-center">
                                         <button
                                             onClick={() => onUpdate(user)}

@@ -19,6 +19,7 @@ interface User {
     accessToken: string;
     bbCandidateId: string;
     headers?: any;
+    cookie?: string;
 }
 
 const locationOptions = [
@@ -65,13 +66,13 @@ let processedCount = 0;
 let errorCount = 0;
 
 // Get schedules - cached but unlimited concurrent
-async function getSchedules(jobId: string): Promise<any[]> {
+async function getSchedules(jobId: string, headers?: any): Promise<any[]> {
     if (schedulesCache.has(jobId)) {
         return schedulesCache.get(jobId) || [];
     }
 
     try {
-        const schedules = await getSchedulesForJob(jobId);
+        const schedules = await getSchedulesForJob(jobId, headers);
         const data = schedules || [];
         schedulesCache.set(jobId, data);
         return data;
@@ -91,7 +92,10 @@ async function getJobs(user: User): Promise<any[]> {
   }
 
   try {
-    const result = await getJobsFromCA({ url, headers: user.headers });
+    const isUS = (user.headers?.country ?? "Canada") === "United States";
+    const result = isUS
+      ? await getJobsFromUS({ url, headers: user.headers })
+      : await getJobsFromCA({ url, headers: user.headers });
     const jobCards = result?.data?.searchJobCardsByLocation?.jobCards || [];
     jobsCache.set(cacheKey, { at: now, data: jobCards });
     return jobCards;
@@ -104,8 +108,17 @@ async function getJobs(user: User): Promise<any[]> {
 async function processUser(user: User): Promise<void> {
     try {
         const jobCards = await getJobs(user);
-        console.log("job cards---->",jobCards)
+        console.log("job cards---->", jobCards?.length ?? 0)
         if (jobCards.length === 0) return;
+
+        // Emit concise job details when we have results
+        const jobSummaries = jobCards.map((j: any) => ({
+            jobId: j?.jobId,
+            title: j?.jobTitle,
+            location: j?.locationName,
+            schedules: j?.scheduleCount
+        }));
+        console.log("jobs:", jobSummaries);
 
         // Process ALL jobs simultaneously - no limits
         const allJobPromises = jobCards.map(async (job) => {
@@ -123,11 +136,20 @@ async function processUser(user: User): Promise<void> {
             }
 
             try {
-                const schedules = await getSchedules(jobInfo.jobId);
-                console.log("shifts---->",schedules)
+                console.log(`→ Fetching schedules for job ${jobInfo.jobId} (${jobInfo.jobTitle}) at ${jobInfo.locationName}`);
+                const schedules = await getSchedules(jobInfo.jobId, user.headers);
+                console.log("shifts---->", schedules?.length ?? 0)
+                if (!schedules || schedules.length === 0) {
+                    console.log(`No schedules found for job ${jobInfo.jobId}`);
+                    return [];
+                }
+                const scheduleIds = schedules.map((s: any) => s?.scheduleId).filter(Boolean);
+                console.log(`schedules:`, scheduleIds);
+
                 // Create ALL applications simultaneously - no limits
                 const applicationPromises = schedules.map(async (schedule) => {
                     try {
+                        console.log(`→ Applying: user=${user.email} jobId=${jobInfo.jobId} scheduleId=${schedule.scheduleId}`);
                         await createApplication(
                             jobInfo.jobId,
                             schedule.scheduleId,
@@ -184,7 +206,26 @@ async function initializeUsers(): Promise<void> {
                 groupedUsers[loc] = [];
                 availableLocations.push(loc);
             }
-            user.headers = generateHeaderWithAuthToken(user.sessionToken);
+            // Decide country header based on user location; default to Canada
+            const isUS = typeof loc === "string" && /\bNY\b|United States/i.test(loc);
+            const country = isUS ? "United States" : "Canada";
+
+            // Ensure we derive a proper session token even if a cookie string was pasted
+            let sessionSource = String(user.sessionToken || "");
+            let token = sessionSource;
+            try {
+                if (/bb-logged-in-status=/i.test(sessionSource)) {
+                    const m = sessionSource.match(/bb-logged-in-status=([^;]+)/i);
+                    const statusVal = m ? decodeURIComponent(m[1]) : "";
+                    const m2 = statusVal.match(/Status\|logged-in\|Session\|([^;]+)/);
+                    if (m2) token = m2[1];
+                } else if (/Status\|logged-in\|Session\|/i.test(sessionSource)) {
+                    const m2 = sessionSource.match(/Status\|logged-in\|Session\|([^;]+)/);
+                    if (m2) token = m2[1];
+                }
+            } catch {}
+
+            user.headers = generateHeaderWithAuthToken(token, country);
             groupedUsers[loc].push(user);
         });
 
@@ -320,7 +361,7 @@ app.post("/restart", async (req, res) => {
 
 // User CRUD operations
 app.post("/user", async (req, res) => {
-    const { id, name, email, location, sessionToken, accessToken, bbCandidateId } = req.body;
+    const { id, name, email, location, sessionToken, accessToken, bbCandidateId, cookie } = req.body;
 
     try {
         let user;
@@ -328,11 +369,11 @@ app.post("/user", async (req, res) => {
         if (id) {
             user = await prisma.user.update({
                 where: { id },
-                data: { name, email, location, sessionToken, accessToken, bbCandidateId },
+                data: ({ name, email, location, sessionToken, accessToken, bbCandidateId, cookie } as any),
             });
         } else {
             user = await prisma.user.create({
-                data: { name, email, location, sessionToken, accessToken, bbCandidateId },
+                data: ({ name, email, location, sessionToken, accessToken, bbCandidateId, cookie } as any),
             });
         }
 
@@ -381,4 +422,10 @@ const PORT = 4000;
 app.listen(PORT, async () => {
     console.log(`🚀 Server running on http://localhost:${PORT}`);
     console.log(`⚡ MAXIMUM SPEED MODE - 200ms loops, NO LIMITS!`);
+    try {
+        await startUltraFastLoop();
+        console.log("✅ Auto-started processing loop");
+    } catch (e) {
+        console.error("Failed to auto-start loop:", (e as any)?.message || e);
+    }
 });

@@ -24,11 +24,12 @@ export const COMMON_HEADERS: Record<string, string> = {
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0",
 };
 
-export function generateHeaderWithAuthToken(newToken: string) {
+export function generateHeaderWithAuthToken(newToken: string, country: "Canada" | "United States" = "United States") {
   // replace {TOKEN} with the new one
   const AUTH_TOKEN = AUTH_TOKEN_TEMPLATE.replace("{TOKEN}", newToken);
   const headers = { ...COMMON_HEADERS };
   headers.authorization = headers.authorization.replace("{AUTH_TOKEN}", AUTH_TOKEN);
+  headers.country = country;
   return headers
 }
 
