@@ -17,3 +17,13 @@ model User {
   bbCandidateId  String?
   cookie         String? // raw cookie string (optional)
 }
+
+model ApplyClaim {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  jobId       String
+  scheduleKey String   // scheduleId or composite like `${jobId}:${startTime}`
+  userId      String
+  createdAt   DateTime @default(now())
+
+  @@unique([jobId, scheduleKey]) // claim a specific schedule once globally
+}

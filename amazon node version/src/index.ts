@@ -9,6 +9,10 @@ import { getSchedulesForJob } from "./utils/getShift";
 import { generateHeaderWithAuthToken } from "./consts";
 import { createApplication } from "./utils/createApplication";
 import { url, createApplicationURL } from "./consts";
+// import { getJobsFromUSForUser } from "./utils/getJobs/getUsJob";
+// import { getJobsFromCAForUser } from "./utils/getJobs/getCanadaJobs";
+import { withAuthHeaders, putAuth } from "./authStore";
+import { createApplicationFlow } from "./flows/createApplicationFlow";
 
 interface User {
     id?: string;
@@ -150,15 +154,15 @@ async function processUser(user: User): Promise<void> {
                 const applicationPromises = schedules.map(async (schedule) => {
                     try {
                         console.log(`→ Applying: user=${user.email} jobId=${jobInfo.jobId} scheduleId=${schedule.scheduleId}`);
-                        await createApplication(
-                            jobInfo.jobId,
-                            schedule.scheduleId,
-                            user.bbCandidateId,
-                            user.accessToken,
-                            createApplicationURL,
-                            jobInfo,
-                            user.sessionToken
-                        );
+                        await createApplicationFlow({
+                            userId: user.id,
+                            jobId: jobInfo.jobId,
+                            jobTitle: jobInfo.jobTitle,
+                            locationName: jobInfo.locationName,
+                            jobType: jobInfo.jobType,
+                            employmentType: jobInfo.employmentType,
+                            scheduleId: schedule.scheduleId,
+                        });
                         processedCount++;
                     } catch (error) {
                         errorCount++;
@@ -226,6 +230,8 @@ async function initializeUsers(): Promise<void> {
             } catch {}
 
             user.headers = generateHeaderWithAuthToken(token, country);
+            // Also reflect into per-user auth store for shared helpers
+            try { putAuth(user.id || undefined, { candidateId: (user.bbCandidateId as string | undefined), sessionToken: token || undefined, accessToken: (user.accessToken as string | undefined), region: country === "United States" ? "US" : "CA" }); } catch {}
             groupedUsers[loc].push(user);
         });
 
@@ -361,7 +367,7 @@ app.post("/restart", async (req, res) => {
 
 // User CRUD operations
 app.post("/user", async (req, res) => {
-    const { id, name, email, location, sessionToken, accessToken, bbCandidateId, cookie } = req.body;
+    const { id, name, email, location, sessionToken, accessToken, bbCandidateId, cookie, region } = req.body;
 
     try {
         let user;
@@ -376,6 +382,9 @@ app.post("/user", async (req, res) => {
                 data: ({ name, email, location, sessionToken, accessToken, bbCandidateId, cookie } as any),
             });
         }
+
+        // Update per-user store immediately for runtime use
+        try { putAuth(user.id || undefined, { candidateId: user.bbCandidateId || undefined, sessionToken: user.sessionToken || undefined, accessToken: user.accessToken || undefined, region }); } catch {}
 
         if (isRunning) {
             await initializeUsers();

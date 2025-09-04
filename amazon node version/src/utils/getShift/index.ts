@@ -1,5 +1,6 @@
 import axios from "axios";
 import { COMMON_HEADERS } from "../../consts";
+import { withAuthHeaders } from "../../authStore";
 
 interface ScheduleCard {
   scheduleId: string;

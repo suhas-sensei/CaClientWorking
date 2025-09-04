@@ -40,3 +40,10 @@ export const createApplicationURL = "https://hiring.amazon.com/application/api/c
 
 export const bot = new TelegramBot("8055111234:AAFLqqfuxOcauYKAXXLlQFQQeNRVL81JubM")
 export const user_ids = ["1029190869", "1826294300"]
+
+// Optional user-aware header builder that composes existing COMMON_HEADERS
+import { withAuthHeaders } from "../authStore";
+export function buildCommonHeadersForUser(userId: string | undefined, token: string, country: "Canada" | "United States") {
+  const base = generateHeaderWithAuthToken(token, country);
+  return withAuthHeaders(userId, base);
+}

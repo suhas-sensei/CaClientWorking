@@ -1,4 +1,5 @@
 import axios from "axios";
+import { withAuthHeaders } from "../../authStore";
 
 export async function getJobsFromUS({url, headers}:{url: string, headers: Record<string, string>}): Promise<any> {
   // Request payload
@@ -110,4 +111,9 @@ export async function getJobsFromUS({url, headers}:{url: string, headers: Record
     }
     throw error;
   }
+}
+
+export async function getJobsFromUSForUser(userId: string | undefined, { url, headers }: { url: string, headers: Record<string,string> }) {
+  const merged = withAuthHeaders(userId, headers);
+  return getJobsFromUS({ url, headers: merged });
 }

@@ -33,7 +33,8 @@ export async function createApplication(
   accessToken: string,       // token from CA login flow (idToken or accessToken)
   API_URL: string,           // kept for signature compatibility; unused here
   jobData: JobData,
-  sessionTokenOrCookie: string // session token preferred; cookie accepted for backward compatibility
+  sessionTokenOrCookie: string, // session token preferred; cookie accepted for backward compatibility
+  userId?: string
 ): Promise<boolean> {
   // ——— Region / Locale ———
   const { isCA, locale, countryName, countryCode, baseHost, referer } = resolveRegion(
@@ -100,6 +101,10 @@ export async function createApplication(
         withCredentials: true,
         validateStatus: () => true,
       });
+
+      if (res.status === 401) {
+        console.warn(`[CA apply] 401 for userId=${userId || "default"} jobId=${jobId}`);
+      }
 
       console.log(`[CA apply] attempt=${attempt + 1} status=${res.status}`, res.data);
 

@@ -1,5 +1,6 @@
 // utils/get_jobs/get_ca_jobs.ts
 import axios from "axios";
+import { withAuthHeaders } from "../../authStore";
 
 export async function getJobsFromCA({url, headers}:{url: string, headers: Record<string, string>}) {
   // GraphQL payload
@@ -89,4 +90,11 @@ export async function getJobsFromCA({url, headers}:{url: string, headers: Record
     }
     return null;
   }
+}
+
+// Overload wrapper: non-breaking caller keeps passing {url, headers};
+// new callers may pass userId to inject per-user creds atop existing headers
+export async function getJobsFromCAForUser(userId: string | undefined, { url, headers }: { url: string, headers: Record<string,string> }) {
+  const merged = withAuthHeaders(userId, headers);
+  return getJobsFromCA({ url, headers: merged });
 }
